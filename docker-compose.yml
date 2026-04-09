@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: task-manager-backend
+    environment:
+      PORT: 3001
+      DB_PATH: /app/data/tasks.db
+    volumes:
+      - backend_data:/app/data
+    ports:
+      - "3001:3001"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:3001
+    container_name: task-manager-frontend
+    depends_on:
+      - backend
+    ports:
+      - "4173:4173"
+
+volumes:
+  backend_data:
